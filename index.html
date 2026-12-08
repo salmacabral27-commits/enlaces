@@ -804,4 +804,36 @@ svg.leaflet-image-layer.leaflet-interactive path {
  document.querySelectorAll('.cities button').forEach(b=>b.onclick=()=>{try{ga('mapa_ciudad',{ciudad:b.textContent})}catch(e){};const z=Z[b.dataset.z];z.length>1?map.fitBounds(z,{padding:[40,40]}):map.setView(z[0],14);});
 })();
 </script>
+<script>
+/* Versión por sucursal: enlaces.lospinosmaderaymas.com/?sucursal=pedregal */
+const SUCS={central:{max:33,n:'Central',c:'Tijuana',a:'Calle Ing. Juan Ojeda Robles 1402, Misión de las Californias',id:'ChIJ--cVMPJH2YAR2CbN5WNc3zE',ll:'32.5175833,-116.9687127'},
+ rio:{max:25,n:'Río',c:'Tijuana',a:'Vía Lenta Oriente, Río Tijuana 3ra Etapa',id:'ChIJD9Ruufw52YAR0B57MTr0kzY',ll:'32.4666851,-116.9218855'},
+ 'calle-9':{max:46,n:'Calle 9',c:'Ensenada',a:'Av. Iturbide y Calle 9, Col. Obrera',id:'ChIJiVlHGR2T2IARKLngmN-nKUk',ll:'31.8664638,-116.6091292'},
+ pedregal:{max:46,n:'Pedregal',c:'Ensenada',a:'Clark Flores, Col. Coronitas (Playitas)',id:'ChIJS0STpgaT2IAR1W8KMjTb5bo',ll:'31.867533,-116.662217'},
+ 'san-antonio':{max:36,n:'San Antonio',c:'Ensenada',a:'Carretera Tijuana–Ensenada km 92, San Antonio de las Minas',id:'ChIJD1MBFgDv2IARKmZ0QoWp_os',ll:'31.9954236,-116.6390916'},
+ cabo:{max:15,n:'Cabo San Lucas',c:'B.C.S.',a:'Av. Leona Vicario, Lagunitas, Col. del Sol',id:'ChIJc9dT_ghLr4YRWgfBdHLa1GY',ll:'22.9069272,-109.9229142'}};
+const GENERAL_HTML={};
+function applyBranch(slug){const ul=document.querySelector('ul.links'),top=document.querySelector('.top p');
+ if(!GENERAL_HTML.ul){GENERAL_HTML.ul=ul.innerHTML;GENERAL_HTML.top=top.innerHTML;}
+ const s=SUCS[slug];if(!s){ul.innerHTML=GENERAL_HTML.ul;top.innerHTML=GENERAL_HTML.top;return false;}
+ const ic=sel=>{const e=document.querySelector(sel);return e?e.outerHTML:''};
+ const tmp=document.createElement('ul');tmp.innerHTML=GENERAL_HTML.ul;
+ const I={of:tmp.querySelector('.lk.hot .ic').outerHTML,b2b:tmp.querySelector('.lk.b2b .ic').outerHTML,rv:tmp.querySelector('.lk.rv .ic').outerHTML,
+  map:tmp.querySelector('button[aria-controls="dMap"] .ic').outerHTML,web:tmp.querySelector('a.lk[href*="lospinosmaderaymas.com"]:not(.b2b):not(.hot) .ic').outerHTML};
+ const pct=`<span class="pct">Hasta ${s.max} %</span>`;
+ const ofHref=tmp.querySelector('.lk.hot').getAttribute('href').split('?')[0]+'?sucursal='+slug;
+ const b2bHref=tmp.querySelector('.lk.b2b').getAttribute('href');
+ const ruta=`https://www.google.com/maps/dir/?api=1&destination=${s.ll}&destination_place_id=${s.id}`;
+ const rev=`https://search.google.com/local/writereview?placeid=${s.id}`;
+ const li=(cls,href,icon,b,sm,end)=>`<li><a class="lk${cls?' '+cls:''}" href="${href}"${href.startsWith('http')&&!href.includes('ofertas.')?' target="_blank" rel="noopener"':''}>${icon}<span class="tx"><b>${b}</b><small>${sm}</small></span>${end}</a></li>`;
+ ul.innerHTML=li('hot',ofHref,I.of,'Ofertas de diciembre',`Las de la sucursal ${s.n}`,pct)
+  +li('',ruta,I.map,'Cómo llegar',s.a,'<i aria-hidden="true">→</i>')
+  +li('rv',rev,I.rv,'Déjanos tu reseña','Cuéntanos cómo te atendimos','<i aria-hidden="true">→</i>')
+  +li('b2b',b2bHref,I.b2b,'Mayoreo para negocios','Madererías, constructoras y carpinterías','<i aria-hidden="true">→</i>')
+  +li('','https://www.lospinosmaderaymas.com',I.web,'Nuestra página web','lospinosmaderaymas.com','<i aria-hidden="true">→</i>');
+ top.innerHTML=`<span class="sucname">Sucursal ${s.n} · ${s.c}</span><br><span class="cities">${s.a}</span>`;
+ document.title='Los Pinos '+s.n;return true;}
+(()=>{const q=new URLSearchParams(location.search).get('sucursal');if(q){const k=q.toLowerCase();if(applyBranch(k)){try{gtag('set',{sucursal:SUCS[k].n})}catch(e){}}}})();
+</script>
+<style>.top .sucname{display:inline-block;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.02em;text-transform:uppercase;color:#F0B429;margin-bottom:2px}</style>
 </body></html>
